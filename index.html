@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enigma do Nosso Começo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="background-glow glow-1"></div>
+  <div class="background-glow glow-2"></div>
+  <div class="stars" aria-hidden="true"></div>
+
+  <audio id="tensionAudio" src="suspense.mp3" loop preload="auto"></audio>
+
+  <main class="page-shell">
+    <section class="panel active" id="introPanel">
+      <p class="eyebrow">Dia 4</p>
+      <h1>Hoje não é sobre jogar.<br>É sobre perceber.</h1>
+      <p class="lead">
+        Nem tudo precisa ser dito diretamente.<br>
+        Algumas respostas já vivem dentro da gente,<br>
+        só esperando o momento certo para serem lembradas.
+      </p>
+
+      <div class="quote-box">
+        <span class="quote-line"></span>
+        <p>
+          “Às vezes, o mais importante não é descobrir algo novo…<br>
+          é reconhecer aquilo que já mudou tudo.”
+        </p>
+      </div>
+
+      <button class="primary-btn" id="startBtn">Começar o enigma</button>
+    </section>
+
+    <section class="panel" id="phaseOnePanel">
+      <p class="eyebrow">Primeira pista</p>
+      <h2>Nem toda pista parece pista.</h2>
+      <p class="phase-text">
+        Algumas respostas gostam de se esconder em coisas simples.<br>
+        Em vontades ditas sem perceber.<br>
+        Em detalhes que só fazem sentido para quem viveu.
+      </p>
+
+      <div class="clue-grid">
+        <div class="clue-card">
+          <span class="clue-icon">🍣</span>
+          <span class="clue-title">sushi</span>
+          <span class="clue-subtitle">um desejo que fala mais do que parece</span>
+        </div>
+        <div class="clue-card">
+          <span class="clue-icon">🧺</span>
+          <span class="clue-title">cesta</span>
+          <span class="clue-subtitle">às vezes o presente está no que se junta lá dentro</span>
+        </div>
+        <div class="clue-card">
+          <span class="clue-icon">📍</span>
+          <span class="clue-title">rua</span>
+          <span class="clue-subtitle">todo caminho guarda um nome para ser lembrado</span>
+        </div>
+      </div>
+
+      <p class="soft-hint">
+        Não tente entender tudo agora. Só guarda as peças.
+      </p>
+
+      <button class="primary-btn" id="toPhaseTwoBtn">Continuar</button>
+    </section>
+
+    <section class="panel" id="phaseTwoPanel">
+      <p class="eyebrow">Segunda pista</p>
+      <h2>No meio do excesso, há ordem.</h2>
+      <p class="phase-text">
+        Nem tudo aqui importa.<br>
+        Mas alguns fragmentos, quando se encontram do jeito certo,<br>
+        apontam para algo que não se esquece.
+      </p>
+
+      <div class="number-grid" id="numberSequence" aria-label="Grade de números">
+        <span>41</span><span>08</span><span>17</span><span>32</span><span>56</span><span>14</span>
+        <span>09</span><span>23</span><span>67</span><span>45</span><span>81</span><span>12</span>
+        <span>73</span><span>28</span><span>10</span><span>64</span><span>38</span><span>90</span>
+        <span>15</span><span>52</span><span>77</span><span>24</span><span>06</span><span>43</span>
+        <span>88</span><span>19</span><span>35</span><span>70</span><span>11</span><span>58</span>
+      </div>
+
+      <div class="answer-box">
+        <label for="answerInput">Digite a resposta:</label>
+        <input id="answerInput" type="text" autocomplete="off" />
+        <button class="primary-btn" id="checkAnswerBtn">Confirmar</button>
+      </div>
+
+      <p class="feedback" id="feedbackText"></p>
+      <p class="attempts" id="attemptsText">Tentativas: 0</p>
+    </section>
+
+    <section class="panel" id="successPanel">
+      <p class="eyebrow">Você acertou</p>
+      <h2>Sim… era isso.</h2>
+      <div class="success-reveal">
+        <span class="final-date">23 / 10 / 24</span>
+        <p>
+          Você lembrou.<br>
+          E talvez seja justamente por isso que tudo entre nós tenha tanto sentido.<br><br>
+          Desde aquele dia, nada mais foi apenas comum.<br>
+          Porque foi ali que começou algo que ainda continua crescendo.
+        </p>
+      </div>
+
+      <div class="quote-box final-quote">
+        <span class="quote-line"></span>
+        <p>
+          Mas ainda não terminou.<br>
+          Tem mais uma coisa escondida esperando por você.
+        </p>
+      </div>
+
+      <button class="primary-btn" id="toWordIntroBtn">Continuar</button>
+    </section>
+
+    <section class="panel" id="wordIntroPanel">
+      <p class="eyebrow">Próxima etapa</p>
+      <h2>Agora não é sobre números.</h2>
+      <p class="phase-text">
+        Algumas respostas não se entregam de uma vez.<br>
+        Elas preferem aparecer letra por letra,<br>
+        como se estivessem testando se você realmente está prestando atenção.
+      </p>
+
+      <div class="quote-box">
+        <span class="quote-line"></span>
+        <p>
+          Encontre as palavras escondidas.<br>
+          No final, elas vão montar uma frase para você.
+        </p>
+      </div>
+
+      <button class="primary-btn" id="startWordSearchBtn">Entrar no caça-palavras</button>
+    </section>
+
+    <section class="panel" id="wordSearchPanel">
+      <p class="eyebrow">Caça-palavras</p>
+      <h2>O que está escondido aqui?</h2>
+      <p class="phase-text">
+        Toque na primeira e na última letra de uma palavra.<br>
+        Quando você acertar, ela vai se revelar na lista.
+      </p>
+
+      <div class="word-search-layout">
+        <div class="word-list-box">
+          <p class="word-list-title">Palavras para encontrar</p>
+          <div class="word-list" id="wordList"></div>
+          <p class="word-progress" id="wordProgress">0 de 10 encontradas</p>
+        </div>
+
+        <div class="word-grid-wrapper">
+          <div class="word-grid" id="wordGrid" aria-label="Caça-palavras"></div>
+        </div>
+      </div>
+
+      <p class="feedback word-feedback" id="wordFeedback"></p>
+    </section>
+
+    <section class="panel" id="finalPhrasePanel">
+      <p class="eyebrow">Mensagem revelada</p>
+      <h2>Você encontrou tudo.</h2>
+
+      <div class="quote-box final-quote phrase-box">
+        <span class="quote-line"></span>
+        <p class="revealed-phrase">
+          Eu estou planejando tudo,<br>
+          mas você pode me ajudar nessa.
+        </p>
+      </div>
+
+      <p class="phase-text">
+        Então agora vem a parte mais séria.<br>
+        O que estava só brincando até aqui, agora vai pedir mais atenção.
+      </p>
+
+      <div class="audio-controls">
+        <button class="primary-btn" id="toRiddleIntroBtn">Continuar</button>
+      </div>
+    </section>
+
+    <section class="panel dark-panel" id="riddleIntroPanel">
+      <p class="eyebrow danger-eyebrow">Última parte de hoje</p>
+      <h2>Daqui em diante, pense antes de responder.</h2>
+      <p class="phase-text">
+        Algumas charadas parecem brincadeira.<br>
+        Outras só fazem sentido para quem conhece a história por dentro.<br><br>
+        A cada resposta certa, você avança.<br>
+        E quando uma etapa terminar, <strong>tire um print e me mande</strong>.
+      </p>
+
+      <div class="quote-box threat-quote">
+        <span class="quote-line"></span>
+        <p>
+          Se a música tocar, é porque começou.<br>
+          Se travar, toca no botão abaixo e continua.
+        </p>
+      </div>
+
+      <div class="audio-controls stacked">
+        <button class="secondary-btn" id="playAudioBtn">Ativar música de tensão</button>
+        <button class="primary-btn" id="startRiddlesBtn">Entrar nas charadas</button>
+      </div>
+    </section>
+
+    <section class="panel dark-panel" id="riddlePanel">
+      <p class="eyebrow danger-eyebrow">Charada <span id="riddleNumber">1</span> de 5</p>
+      <h2 id="riddleQuestion">Pergunta</h2>
+      <p class="phase-text" id="riddleRuleText">
+        Você tem no máximo 4 tentativas. Se não acertar, a charada passa para a próxima.
+      </p>
+
+      <div class="answer-box riddle-answer-box">
+        <label for="riddleInput">Digite sua resposta:</label>
+        <input id="riddleInput" type="text" autocomplete="off" />
+        <button class="primary-btn" id="submitRiddleBtn">Responder</button>
+      </div>
+
+      <p class="feedback" id="riddleFeedback"></p>
+      <p class="attempts" id="riddleAttempts">Tentativas restantes: 4</p>
+      <p class="hint-box hidden" id="riddleHint"></p>
+    </section>
+
+    <section class="panel dark-panel" id="riddleCheckpointPanel">
+      <p class="eyebrow danger-eyebrow">Etapa concluída</p>
+      <h2 id="checkpointTitle">Você passou.</h2>
+      <p class="phase-text" id="checkpointText">
+        Tire um print dessa tela e me envie antes de continuar.
+      </p>
+      <div class="audio-controls">
+        <button class="primary-btn" id="nextRiddleBtn">Continuar</button>
+      </div>
+    </section>
+
+    <section class="panel dark-panel" id="riddleFinalPanel">
+      <p class="eyebrow danger-eyebrow">Agora é com você</p>
+      <h2>O que você gostaria de viver no sábado?</h2>
+      <p class="phase-text">
+        Você chegou até o final dessa última parte.<br>
+        Como você acertou <strong><span id="correctCountText">0</span> charadas</strong>, você pode pedir exatamente <strong><span id="allowedWishCountText">0</span> coisas</strong> para o sábado.<br><br>
+        Então escreve aqui o que você gostaria de viver no sábado.<br>
+        Pode pedir na medida dos seus acertos.<br><br>
+        Quando terminar, <strong>tire um print e me mande</strong>.
+      </p>
+
+      <div class="wish-box">
+        <label for="wishInput">Escreve aqui:</label>
+        <textarea id="wishInput" rows="7" placeholder=""></textarea>
+        <button class="primary-btn" id="showWishBtn">Revelar minha resposta</button>
+      </div>
+
+      <div class="wish-result hidden" id="wishResult">
+        <p class="wish-result-title">Perfeito. Agora me manda um print disso. ✨</p>
+        <div class="wish-preview" id="wishPreview"></div>
+        <button class="secondary-btn hidden" id="toCountdownBtn">Ver a última página</button>
+      </div>
+
+      <div class="final-actions">
+        <button class="secondary-btn" id="restartAllBtn">Recomeçar tudo</button>
+      </div>
+    </section>
+
+    <section class="panel dark-panel" id="countdownPanel">
+      <p class="eyebrow danger-eyebrow">Última página</p>
+      <h2>O grande enigma virá amanhã...</h2>
+      <p class="phase-text countdown-lead">
+        Hoje foi só uma amostra do que está por vir.<br>
+        Quando o relógio zerar, começa a próxima parte.
+      </p>
+
+      <div class="countdown-box">
+        <div class="countdown-item">
+          <span class="countdown-value" id="countHours">00</span>
+          <span class="countdown-label">horas</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-value" id="countMinutes">00</span>
+          <span class="countdown-label">minutos</span>
+        </div>
+        <div class="countdown-item">
+          <span class="countdown-value" id="countSeconds">00</span>
+          <span class="countdown-label">segundos</span>
+        </div>
+      </div>
+
+      <div class="quote-box threat-quote">
+        <span class="quote-line"></span>
+        <p id="countdownStatus">
+          A contagem está correndo até amanhã, às 21:00.
+        </p>
+      </div>
+
+      <div class="final-actions">
+        <button class="secondary-btn" id="restartFromEndBtn">Recomeçar tudo</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
